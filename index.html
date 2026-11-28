@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bernadette Aragon — AI Engineer & Tech Solutions</title>
+  <title>Bernadette Aragon — AI Engineer & Technical Solutions</title>
   <style>
     :root {
       --bg: #0f1115;
       --card: #171a21;
+      --card-hover: #1c2029;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #60a5fa;
+      --green: #34d399;
       --border: #262b36;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,117 +20,235 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 2.5rem 1.25rem;
     }
-    .container { max-width: 820px; margin: 0 auto; }
-    header { margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+    .container { max-width: 860px; margin: 0 auto; }
+    
+    /* Header / Hero */
+    header { margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 2.25rem; }
     .tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.8rem;
-      color: var(--accent);
-      background: rgba(96, 165, 250, 0.12);
-      padding: 0.25rem 0.65rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
       font-weight: 600;
     }
-    h1 { font-size: 2.1rem; margin-bottom: 0.4rem; }
-    .subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 1rem; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+    .subtitle { font-size: 1.12rem; color: var(--muted); margin-bottom: 1.25rem; max-width: 680px; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .links a {
       color: var(--text);
       text-decoration: none;
       border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
+      background: var(--card);
+      padding: 0.5rem 1rem;
       border-radius: 8px;
-      margin-right: 0.6rem;
       font-size: 0.9rem;
-      display: inline-block;
-      margin-top: 0.4rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
     }
     .links a:hover { border-color: var(--accent); color: var(--accent); }
-    h2 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--text); }
-    .grid { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
+    .links a.primary-btn {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.4);
+      color: var(--accent);
+    }
+    .links a.primary-btn:hover {
+      background: rgba(96, 165, 250, 0.22);
+    }
+
+    /* Sections & Cards */
+    section { margin-bottom: 2.75rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 1.1rem; color: var(--text); letter-spacing: -0.01em; }
+    .grid { display: grid; gap: 1.25rem; }
+    
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.4rem;
+      padding: 1.5rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.85rem; }
+    .card.featured {
+      border-color: rgba(96, 165, 250, 0.35);
+      background: linear-gradient(180deg, rgba(96, 165, 250, 0.04) 0%, var(--card) 100%);
+    }
+    .card.featured:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 1.12rem; color: var(--text); }
+    .card-type {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    
+    .pills { margin-bottom: 1rem; }
     .pill {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.15rem 0.55rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.18rem 0.6rem;
       border-radius: 6px;
       margin-right: 0.4rem;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
-    footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 3rem; }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .cta-link:hover { text-decoration: underline; }
+
+    /* Experience Snapshot */
+    .exp-role { font-weight: 600; color: var(--text); font-size: 1rem; }
+    .exp-meta { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.6rem; display: block; }
+    .exp-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
+    .exp-list li { margin-bottom: 0.45rem; }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="tag">Open to AI Engineer Roles</span>
+      <span class="tag"><span class="dot"></span> Open to AI Engineer &amp; AI Solutions Roles</span>
       <h1>Bernadette Aragon</h1>
-      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — designing reliable LLM agents, structured workflows, and practical web tools.</p>
+      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — architecting closed-world RAG agents, deterministic LLM workflows, and production operational tooling.</p>
       <div class="links">
-        <a href="https://github.com/heybadz" target="_blank">GitHub</a>
+        <a href="kite.html" class="primary-btn">Explore KITe Case Study →</a>
+        <a href="https://github.com/heybadz" target="_blank">GitHub (@heybadz)</a>
         <a href="#projects">Featured Work</a>
-        <a href="mailto:aabernadette@gmail.com">Contact</a>
+        <a href="#experience">Experience</a>
+        <a href="mailto:your.email@example.com">Contact</a>
       </div>
     </header>
 
     <section id="projects">
-      <h2>Featured Projects &amp; Agent Case Studies</h2>
+      <h2>Featured AI Agents &amp; Engineering Builds</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Internal Operations AI Agent (Sanitized Case Study)</h3>
-          <p>Designed task-specific LLM agents with structured system instructions, tool-calling guardrails, and escalation paths to automate repetitive support and operational workflows.</p>
-          <span class="pill">LLM Agents</span>
-          <span class="pill">Prompt Architecture</span>
-          <span class="pill">Guardrails &amp; Evals</span>
+        
+        <!-- Featured Case Study: KITe -->
+        <div class="card featured">
+          <div class="card-header">
+            <h3>KITe — Knowledge Integration &amp; Technical Engine</h3>
+            <span class="card-type">Enterprise Agent Case Study</span>
+          </div>
+          <p>Domain-specific, closed-world RAG and tool-using AI agent engineered as a high-precision retrieval and workflow engine. Features live RBAC/ACL-scoped retrieval, temporal conflict resolution to prune stale runbooks, deterministic zero-hallucination abstention, and HITL ticket triage orchestration.</p>
+          <div class="pills">
+            <span class="pill">Closed-World RAG</span>
+            <span class="pill">ACL-Scoped Retrieval</span>
+            <span class="pill">Deterministic Abstention</span>
+            <span class="pill">Temporal Conflict Resolution</span>
+            <span class="pill">HITL Tool Orchestration</span>
+            <span class="pill">Modular Agent Skill</span>
+          </div>
+          <a href="kite.html" class="cta-link">Inspect Architecture &amp; Interactive Trace Simulator →</a>
         </div>
 
+        <!-- Public Twin / Code Repo Slot 1 -->
         <div class="card">
-          <h3>RAG &amp; Structured Output Pipeline</h3>
-          <p>End-to-end retrieval and agent orchestration workflow built with Python, Pydantic validation schemas, and stateful graph routing for deterministic responses.</p>
-          <span class="pill">Python</span>
-          <span class="pill">LangGraph</span>
-          <span class="pill">Pydantic</span>
-          <span class="pill">RAG</span>
+          <div class="card-header">
+            <h3>Grounded RAG &amp; Structured Triage Pipeline (Public Twin)</h3>
+            <span class="card-type">Open-Source Reference Build</span>
+          </div>
+          <p>Code-level implementation demonstrating deterministic schema enforcement, citation verification, and abstention fallbacks over technical documentation using Python, Pydantic, and stateful graph routing.</p>
+          <div class="pills">
+            <span class="pill">Python</span>
+            <span class="pill">LangGraph</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">RAG Evaluation</span>
+          </div>
+          <a href="https://github.com/heybadz" target="_blank" class="cta-link">View Repository on GitHub →</a>
         </div>
 
+        <!-- Public Build Slot 2 -->
         <div class="card">
-          <h3>Interactive Web Application</h3>
-          <p>Browser-based interactive tool focused on clean UX, responsive layout, and practical user workflows.</p>
-          <span class="pill">HTML/CSS</span>
-          <span class="pill">JavaScript</span>
-          <span class="pill">UX Design</span>
+          <div class="card-header">
+            <h3>Interactive Web &amp; Workflow Utilities</h3>
+            <span class="card-type">Frontend &amp; UX Engineering</span>
+          </div>
+          <p>Lightweight, browser-based tools focused on clean interface design, responsive layouts, and friction-free operational workflows.</p>
+          <div class="pills">
+            <span class="pill">HTML / CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">UX Prototyping</span>
+          </div>
+          <a href="https://github.com/heybadz" target="_blank" class="cta-link">Explore Repositories →</a>
         </div>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience Snapshot</h2>
+      <div class="card">
+        <div class="exp-role">Tech Solutions Senior Associate — AI Agent &amp; Workflow Engineering</div>
+        <span class="exp-meta">Enterprise Technical Operations &amp; Internal LLM Systems</span>
+        <ul class="exp-list">
+          <li>Architected and deployed domain-specific AI agents (including <strong>KITe</strong>) inside an internal LLM extension platform to automate technical triage, runbook retrieval, and quality-rubric validation.</li>
+          <li>Engineered closed-world grounding policies, ACL-scoped context boundaries, and temporal conflict resolution to eliminate hallucinations and stale-documentation defects.</li>
+          <li>Instrumented evaluation telemetry tracking groundedness accuracy, rubric compliance, active adoption, and reductions in Time to First Response (TTFR).</li>
+        </ul>
       </div>
     </section>
 
     <section>
-      <h2>Core Stack</h2>
+      <h2>Core Technical Stack</h2>
       <div class="card">
+        <span class="pill">LLM Agent Architecture</span>
+        <span class="pill">Closed-World RAG</span>
+        <span class="pill">Prompt &amp; Guardrail Engineering</span>
         <span class="pill">Python</span>
         <span class="pill">LangGraph</span>
         <span class="pill">Pydantic</span>
-        <span class="pill">RAG Pipelines</span>
-        <span class="pill">LLM Agent Design</span>
         <span class="pill">SQL</span>
-        <span class="pill">HTML / CSS</span>
-        <span class="pill">UX Prototyping</span>
+        <span class="pill">Evaluation &amp; Telemetry</span>
+        <span class="pill">HTML / CSS / JS</span>
       </div>
     </section>
 
     <footer>
-      Built by Badz · Hosted on GitHub Pages
+      Bernadette "Badz" Aragon · Built with clean HTML/CSS &amp; hosted on GitHub Pages
     </footer>
   </div>
 </body>
