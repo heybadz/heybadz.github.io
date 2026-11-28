@@ -3,311 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bernadette Aragon — AI Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Bernadette "Badz" Aragon — AI Engineer & Technical Solutions</title>
   <style>
     :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --surface-hover: #f5f5f4;
-      --text: #111827;
-      --muted: #4b5563;
-      --subtle: #6b7280;
-      --line: #e7e5e4;
-      --line-hover: #a8a29e;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-hover: #1c2029;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --border: #262b36;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem;
     }
+    .container { max-width: 880px; margin: 0 auto; }
 
-    /* Editorial Header */
-    .hero {
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(29, 78, 216, 0.05), transparent 45%),
-        var(--surface);
-      padding: 4.5rem 1.5rem 3.5rem;
-    }
-
-    .hero-inner {
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .role-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #dbeafe;
-      padding: 0.22rem 0.65rem;
+    /* Hero */
+    header { margin-bottom: 2.75rem; border-bottom: 1px solid var(--border); padding-bottom: 2.25rem; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-sub {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 1.6rem;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .pill-link {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.48rem 0.95rem;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .pill-link:hover {
-      border-color: var(--line-hover);
-      background: var(--surface-hover);
-    }
-
-    .pill-link.primary {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-
-    .pill-link.primary:hover {
-      background: #1f2937;
-      border-color: #1f2937;
-    }
-
-    /* Main Content */
-    .container {
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 3.25rem 1.5rem 3.5rem;
-    }
-
-    section {
-      margin-bottom: 3rem;
-    }
-
-    h2 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      margin-bottom: 1.15rem;
-    }
-
-    .work-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .work-item {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      padding: 1.25rem 1.35rem;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-    }
-
-    .work-item:hover {
-      border-color: var(--line-hover);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-
-    .work-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .work-title {
-      font-size: 1.06rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .work-arrow {
-      color: var(--subtle);
-      font-size: 0.95rem;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-
-    .work-item:hover .work-arrow {
-      color: var(--accent);
-      transform: translateX(2px);
-    }
-
-    .work-desc {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-    }
-
-    .meta-line {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--subtle);
-    }
-
-    .about-box {
-      padding: 1.35rem;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .about-text {
-      font-size: 0.96rem;
-      color: var(--muted);
       margin-bottom: 0.9rem;
-    }
-
-    .about-text strong {
-      color: var(--text);
       font-weight: 600;
     }
+    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+    h1 { font-size: 2.2rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+    .subtitle { font-size: 1.1rem; color: var(--muted); margin-bottom: 1.25rem; max-width: 700px; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    .links a.primary-btn {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.4);
+      color: var(--accent);
+    }
+    .links a.primary-btn:hover { background: rgba(96, 165, 250, 0.22); }
 
-    .skills-inline {
-      font-size: 0.88rem;
+    /* Architecture Highlights Strip */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.75rem;
+    }
+    .highlight-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .highlight-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .highlight-box span {
+      font-size: 0.83rem;
       color: var(--muted);
+      display: block;
     }
 
-    .skills-inline strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    /* Sections & Cards */
+    section { margin-bottom: 2.75rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 1.1rem; color: var(--text); letter-spacing: -0.01em; }
+    .grid { display: grid; gap: 1.25rem; }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding-top: 1.5rem;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .card.featured {
+      border-color: rgba(96, 165, 250, 0.35);
+      background: linear-gradient(180deg, rgba(96, 165, 250, 0.04) 0%, var(--card) 100%);
+    }
+    .card.featured:hover { border-color: var(--accent); background: var(--card-hover); }
+    .card-header {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.5rem;
-      font-size: 0.84rem;
-      color: var(--subtle);
+      margin-bottom: 0.55rem;
     }
-
-    footer a {
-      color: var(--subtle);
+    .card h3 { font-size: 1.12rem; color: var(--text); }
+    .card-type {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .pills { margin-bottom: 1rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent);
       text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
+    .cta-link:hover { text-decoration: underline; }
 
-    footer a:hover {
-      color: var(--text);
+    /* Experience */
+    .exp-role { font-weight: 600; color: var(--text); font-size: 1rem; }
+    .exp-meta { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.65rem; display: block; }
+    .exp-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
+    .exp-list li { margin-bottom: 0.5rem; }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="role-tag">AI Engineer</div>
-      <h1>Bernadette Aragon</h1>
-      <p class="hero-sub">Building closed-world RAG agents, deterministic multi-agent audit workflows, and reliable LLM guardrails.</p>
-      <div class="action-row">
-        <a href="#work" class="pill-link primary">Selected Work</a>
-        <a href="https://github.com/heybadz" target="_blank" class="pill-link">GitHub</a>
-        <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="pill-link">Guardrails Lab</a>
+  <div class="container">
+    <header>
+      <span class="tag"><span class="dot"></span> Open to AI Engineer &amp; AI Solutions Roles</span>
+      <h1>Bernadette "Badz" Aragon</h1>
+      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — designing closed-world RAG systems, hierarchical multi-agent audit pipelines, and deterministic LLM workflows.</p>
+      <div class="links">
+        <a href="kite.html" class="primary-btn">KITe Case Study →</a>
+        <a href="calibre8.html" class="primary-btn">Calibre8 Case Study →</a>
+        <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank">Guardrails Lab Repo →</a>
+        <a href="https://github.com/heybadz" target="_blank">GitHub (@heybadz)</a>
+      </div>
+    </header>
+
+    <div class="highlights">
+      <div class="highlight-box">
+        <strong>Grounded Retrieval</strong>
+        <span>ACL-scoped closed-world RAG with temporal conflict resolution &amp; zero-hallucination abstention.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Multi-Agent Topology</strong>
+        <span>Supervisor–Worker Map–Reduce routing across isolated lifecycle workers with in-process fallbacks.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Production Guardrails</strong>
+        <span>Read-only boundaries, serialized tool execution, schema validation, and telemetry-driven evals.</span>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <section id="work">
-      <h2>Selected Work</h2>
-      <div class="work-list">
-        <a href="kite.html" class="work-item">
-          <div class="work-top">
-            <span class="work-title">KITe — Knowledge Integration &amp; Technical Engine</span>
-            <span class="work-arrow">→</span>
-          </div>
-          <p class="work-desc">Closed-world RAG and HITL workflow agent with ACL-scoped retrieval, temporal conflict pruning, and deterministic abstention.</p>
-          <div class="meta-line">Closed-World RAG · ACL Enforcement · Temporal Hygiene · HITL Triage</div>
-        </a>
+    <section id="projects">
+      <h2>Featured AI Agents &amp; System Architecture</h2>
+      <div class="grid">
 
-        <a href="calibre8.html" class="work-item">
-          <div class="work-top">
-            <span class="work-title">Calibre8 — Hierarchical Supervisor–Worker Audit Engine</span>
-            <span class="work-arrow">→</span>
+        <div class="card featured">
+          <div class="card-header">
+            <h3>KITe — Knowledge Integration &amp; Technical Engine</h3>
+            <span class="card-type">Closed-World RAG &amp; HITL Agent</span>
           </div>
-          <p class="work-desc">Read-only Map–Reduce auditing pipeline across 7 lifecycle subagents with strict 13-doc context isolation, sandboxing, and fallback handling.</p>
-          <div class="meta-line">Supervisor–Worker · Context Isolation · Sandboxed Tools · AutoFail Scoring</div>
-        </a>
+          <p>High-precision retrieval and workflow engine operating exclusively over allowlisted enterprise sources. Enforces live RBAC/ACL permissions, prunes deprecated runbook entries via temporal conflict resolution, triggers deterministic abstention when out-of-corpus, and runs HITL ticket triage &amp; SOP action planning.</p>
+          <div class="pills">
+            <span class="pill">Closed-World RAG</span>
+            <span class="pill">ACL-Scoped Retrieval</span>
+            <span class="pill">Deterministic Abstention</span>
+            <span class="pill">Temporal Conflict Resolution</span>
+            <span class="pill">HITL Tool Orchestration</span>
+            <span class="pill">Modular Agent Skill</span>
+          </div>
+          <a href="kite.html" class="cta-link">Inspect KITe Architecture &amp; Interactive Simulator →</a>
+        </div>
 
-        <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="work-item">
-          <div class="work-top">
-            <span class="work-title">Agent Guardrails Lab</span>
-            <span class="work-arrow">↗</span>
+        <div class="card featured">
+          <div class="card-header">
+            <h3>Calibre8 — Hierarchical Supervisor–Worker Audit Engine</h3>
+            <span class="card-type">Multi-Agent Map–Reduce Pipeline</span>
           </div>
-          <p class="work-desc">Runnable reference implementation with Pydantic schemas, ACL and recency filtering, LangGraph routing, and automated assertions.</p>
-          <div class="meta-line">Python · LangGraph · Pydantic · Guardrail Assertions</div>
-        </a>
+          <p>Deterministic, read-only auditing pipeline using phase-gated routing across 7 specialized lifecycle workers (Scoping through Issue Handling). Features 13-doc strict context isolation per worker, allowlisted link sandboxing, serialized tool calls, in-process fallback recovery, and composite/AutoFail scoring.</p>
+          <div class="pills">
+            <span class="pill">Supervisor–Worker / Map–Reduce</span>
+            <span class="pill">Phase-Gated Routing</span>
+            <span class="pill">13-Doc Context Isolation</span>
+            <span class="pill">Read-Only &amp; Sandboxed</span>
+            <span class="pill">Graceful Degradation</span>
+            <span class="pill">AutoFail Scoring</span>
+          </div>
+          <a href="calibre8.html" class="cta-link">Inspect Calibre8 Pipeline &amp; Interactive Trace →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent Guardrails Lab (Python / Pydantic / LangGraph)</h3>
+            <span class="card-type">Runnable Code Repository</span>
+          </div>
+          <p>Runnable reference implementation demonstrating strict Pydantic input/output contracts, ACL filtering, deprecation pruning by recency, conditional LangGraph routing, and deterministic abstention using synthetic fixtures.</p>
+          <div class="pills">
+            <span class="pill">Python</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">LangGraph</span>
+            <span class="pill">Guardrail Assertions</span>
+          </div>
+          <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="cta-link">Open agent-guardrails-lab on GitHub →</a>
+        </div>
+
       </div>
     </section>
 
-    <section id="about">
-      <h2>Background</h2>
-      <div class="about-box">
-        <p class="about-text">
-          <strong>Tech Solutions Senior Associate</strong> transitioning into <strong>AI Engineering</strong>. Focused on turning ambiguous operational workflows into grounded, auditable, and fault-tolerant LLM systems without exposing proprietary data.
-        </p>
-        <p class="skills-inline">
-          <strong>Core Stack:</strong> Python · LangGraph · Pydantic · Closed-World RAG · Multi-Agent Orchestration · SQL · HTML/CSS/JS
-        </p>
+    <section id="experience">
+      <h2>Experience Snapshot</h2>
+      <div class="card">
+        <div class="exp-role">Tech Solutions Senior Associate — AI Agent &amp; Workflow Engineering</div>
+        <span class="exp-meta">Enterprise Technical Operations &amp; Internal LLM Systems</span>
+        <ul class="exp-list">
+          <li>Architected <strong>KITe</strong> for ACL-aware closed-world retrieval, temporal conflict pruning, deterministic abstention, and HITL operational triage.</li>
+          <li>Engineered <strong>Calibre8</strong> as a Supervisor–Worker audit orchestrator across 7 lifecycle stages with strict context isolation, read-only sandboxing, in-process failure fallback, and deterministic scoring.</li>
+          <li>Measured production reliability across groundedness accuracy, rubric compliance, fallback stability, and end-to-end handling latency (TTFR &amp; Total Resolution Time).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Technical Stack</h2>
+      <div class="card">
+        <span class="pill">Multi-Agent Orchestration</span>
+        <span class="pill">Closed-World RAG</span>
+        <span class="pill">Guardrails &amp; Fault Tolerance</span>
+        <span class="pill">Prompt &amp; Schema Engineering</span>
+        <span class="pill">Python</span>
+        <span class="pill">LangGraph</span>
+        <span class="pill">Pydantic</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Evals &amp; Telemetry</span>
+        <span class="pill">HTML / CSS / JS</span>
       </div>
     </section>
 
     <footer>
-      <span>Bernadette Aragon</span>
-      <span>
-        <a href="kite.html">KITe</a> ·
-        <a href="calibre8.html">Calibre8</a> ·
-        <a href="https://github.com/heybadz" target="_blank">@heybadz</a>
-      </span>
+      Bernadette "Badz" Aragon · Built with clean HTML/CSS &amp; hosted on GitHub Pages
     </footer>
-  </main>
+  </div>
 </body>
 </html>
+
