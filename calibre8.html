@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Calibre8 — Hierarchical Multi-Agent Audit Pipeline</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-alt: #1e222b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --border: #262b36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2.25rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(96, 165, 250, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.25; }
+    .lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 1rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    h2 { font-size: 1.3rem; margin: 2rem 0 0.85rem; color: var(--text); }
+    h3 { font-size: 1.02rem; margin-bottom: 0.4rem; color: var(--accent); }
+    p { color: var(--muted); font-size: 0.96rem; margin-bottom: 0.9rem; }
+
+    /* Topology Grid */
+    .topology {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .node-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .node strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .node span { font-size: 0.84rem; color: var(--muted); display: block; }
+
+    /* Worker Pills */
+    .workers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .worker-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    /* Pillar Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
+    .card li { margin-bottom: 0.5rem; }
+    .card li strong { color: var(--text); }
+
+    /* Interactive Sandbox */
+    .sandbox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active {
+      background: rgba(96, 165, 250, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .trace-box {
+      background: #0b0d10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #d1d5db;
+    }
+    .trace-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .trace-section { margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px dashed var(--border); }
+    .trace-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .ok { color: var(--green); font-weight: 600; }
+    .warn { color: var(--amber); font-weight: 600; }
+    .fail { color: var(--red); font-weight: 600; }
+
+    footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
+
+    <header>
+      <span class="badge">Multi-Agent Orchestration Case Study · Sanitized Architecture</span>
+      <h1>Calibre8: Hierarchical Supervisor–Worker Audit Engine</h1>
+      <p class="lead">A deterministic, read-only multi-agent auditing pipeline using a Map–Reduce topology, phase-gated worker routing, strict context isolation, and hard-fail rubric evaluation.</p>
+      <div>
+        <span class="pill">Supervisor–Worker / Map–Reduce</span>
+        <span class="pill">Phase-Gated Routing</span>
+        <span class="pill">Context &amp; Retrieval Isolation</span>
+        <span class="pill">Read-Only &amp; Link Sandboxing</span>
+        <span class="pill">Graceful Fallback</span>
+        <span class="pill">Deterministic Scoring &amp; AutoFails</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Architecture &amp; Control Flow</h2>
+      <p>Large multi-stage quality audits often suffer from monolithic prompt bloat, cross-context bleed, and inconsistent scoring when one agent tries to hold every lifecycle rule at once. <strong>Calibre8</strong> separates deterministic routing and synthesis from specialized, single-pass worker evaluations.</p>
+
+      <div class="topology">
+        <div class="node">
+          <span class="node-tag">01 · Input Gate</span>
+          <strong>Structured Parsing</strong>
+          <span>Validates constrained input schema: target entity ID, lifecycle phase, and resource domain.</span>
+        </div>
+        <div class="node">
+          <span class="node-tag">02 · Supervisor (Map)</span>
+          <strong>Phase-Gated Dispatch</strong>
+          <span>Rule-based conditional routing selects only the required subset of 7 lifecycle workers.</span>
+        </div>
+        <div class="node">
+          <span class="node-tag">03 · Workers (Isolated)</span>
+          <strong>Single-Pass Rubrics</strong>
+          <span>Non-planning workers evaluate 13 isolated spec docs per worker with single-doc retrieval.</span>
+        </div>
+        <div class="node">
+          <span class="node-tag">04 · Reducer</span>
+          <strong>Atomic Synthesis</strong>
+          <span>Computes composite score, checks binary AutoFail predicates, and emits fixed Markdown.</span>
+        </div>
+      </div>
+
+      <h3>7 Specialized Lifecycle Worker Subagents</h3>
+      <div class="workers">
+        <span class="worker-chip">1. Scoping</span>
+        <span class="worker-chip">2. Design</span>
+        <span class="worker-chip">3. Approval</span>
+        <span class="worker-chip">4. Implementation</span>
+        <span class="worker-chip">5. Testing &amp; QA</span>
+        <span class="worker-chip">6. Launch</span>
+        <span class="worker-chip">7. Issue Handling</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reliability, Guardrails &amp; Fault Tolerance</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Context &amp; Execution Isolation</h3>
+          <ul>
+            <li><strong>Decoupled Non-Planning Workers:</strong> Subagents do not route or plan—they execute deterministic rubric checks against structured inputs.</li>
+            <li><strong>Strict Retrieval Isolation:</strong> Each worker uses a dedicated 13-document specification store and single-document retrieval per resource parameter to prevent cross-context contamination and prompt bleed.</li>
+            <li><strong>Bounded Single-Pass Execution:</strong> Enforces a single-pass limit per worker to stay inside turn, token, and latency budgets.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Sandboxing &amp; Failure Recovery</h3>
+          <ul>
+            <li><strong>Read-Only Boundary:</strong> Strictly observational; mutating or state-changing tool calls are blocked by design.</li>
+            <li><strong>Link &amp; Tool Sandboxing:</strong> Restricts URL traversal to allowlisted internal domains and serializes tool calls (one at a time) to reduce <code>MALFORMED_RESPONSE</code> parsing faults.</li>
+            <li><strong>In-Process Fallback &amp; Atomic Output:</strong> If a worker fails, the orchestrator runs that worker's spec in-process and buffers states until full pipeline convergence before emitting output.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Interactive Audit Trace (Sanitized Simulation)</h2>
+      <p>Step through how Calibre8 routes lifecycle workers, handles subagent faults, and computes deterministic audit outcomes:</p>
+
+      <div class="sandbox">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showAudit(0, this)">Run 1: Multi-Stage Pass (Map–Reduce)</button>
+          <button class="tab-btn" onclick="showAudit(1, this)">Run 2: Worker Fallback + AutoFail</button>
+        </div>
+        <div class="trace-box" id="audit-output"></div>
+      </div>
+    </section>
+
+    <footer>
+      Bernadette "Badz" Aragon · Portfolio Case Study (Sanitized architectural profile)
+    </footer>
+  </div>
+
+  <script>
+    const runs = [
+      {
+        input: `{ "entity_id": "ENT-804", "lifecycle_phase": "pre_launch", "resource_domain": "core_config" }`,
+        routing: "Phase-Gated Dispatch activated 4 of 7 workers: [Scoping, Design, Approval, Testing & QA]. Serialized read-only tool calls enforced; allowlisted domain links verified.",
+        guardrail: "<span class='ok'>ALL WORKERS CONVERGED (Single-Pass) · 0 AutoFails · Atomic Output Released</span>",
+        summary: `Composite Score: 94 / 100 (PASS)\n- Scoping: 96/100 (Complete)\n- Design: 95/100 (Aligned with isolated spec #04)\n- Approval: 92/100 (Sign-off verified)\n- Testing & QA: 93/100 (Regression checks passed)`
+      },
+      {
+        input: `{ "entity_id": "ENT-917", "lifecycle_phase": "launch_readiness", "resource_domain": "rollout_spec" }`,
+        routing: "Dispatched [Implementation, Testing & QA, Launch]. 'Testing & QA' subagent returned MALFORMED_RESPONSE; orchestrator executed its spec in-process to preserve audit completeness.",
+        guardrail: "<span class='warn'>GRACEFUL DEGRADATION USED</span> · <span class='fail'>HARD-FAIL PREDICATE TRIGGERED (Critical Error)</span>",
+        summary: `Composite Score: 68 / 100 (BLOCKED — AutoFail Triggered)\n- Critical Error: Missing mandatory rollback verification artifact in Launch rubric.\n- Output buffered until all stages completed; executive summary rendered in fixed schema.`
+      }
+    ];
+
+    function showAudit(idx, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const r = runs[idx];
+      document.getElementById('audit-output').innerHTML = `
+        <div class="trace-section">
+          <span class="trace-label">1. Constrained Input Payload</span>
+          <div>${r.input}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">2. Supervisor Routing &amp; Isolated Execution</span>
+          <div>${r.routing}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">3. Fault Tolerance &amp; Guardrail Status</span>
+          <div>${r.guardrail}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">4. Deterministic Synthesis (Fixed Schema)</span>
+          <pre style="white-space: pre-wrap; font-family: inherit; margin-top: 0.25rem;">${r.summary}</pre>
+        </div>
+      `;
+    }
+
+    showAudit(0);
+  </script>
+</body>
+</html>
