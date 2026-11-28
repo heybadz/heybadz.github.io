@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: KITe — Closed-World Enterprise RAG & Workflow Agent</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-alt: #1e222b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --border: #262b36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2.25rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(96, 165, 250, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.25; }
+    .lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 1rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    h2 { font-size: 1.3rem; margin: 2rem 0 0.85rem; color: var(--text); }
+    h3 { font-size: 1.02rem; margin-bottom: 0.4rem; color: var(--accent); }
+    p { color: var(--muted); font-size: 0.96rem; margin-bottom: 0.9rem; }
+
+    /* Architecture Flow */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .flow-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      position: relative;
+    }
+    .flow-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+    .flow-step strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .flow-step span { font-size: 0.84rem; color: var(--muted); display: block; }
+
+    /* Pillar Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
+    .card li { margin-bottom: 0.5rem; }
+    .card li strong { color: var(--text); }
+
+    /* Interactive Sandbox */
+    .sandbox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active {
+      background: rgba(96, 165, 250, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .trace-box {
+      background: #0b0d10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #d1d5db;
+    }
+    .trace-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .trace-section { margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px dashed var(--border); }
+    .trace-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .status-ok { color: var(--green); font-weight: 600; }
+    .status-warn { color: var(--amber); font-weight: 600; }
+    .status-stop { color: var(--red); font-weight: 600; }
+
+    footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
+
+    <header>
+      <span class="badge">Enterprise AI Agent Case Study · Sanitized Architecture</span>
+      <h1>KITe: Knowledge Integration &amp; Technical Engine</h1>
+      <p class="lead">A domain-specific, closed-world RAG and tool-using AI agent engineered for high-precision technical retrieval, rubric-driven triage, and deterministic workflow execution.</p>
+      <div>
+        <span class="pill">Closed-World RAG</span>
+        <span class="pill">ACL-Scoped Retrieval</span>
+        <span class="pill">Deterministic Abstention</span>
+        <span class="pill">HITL Tool Orchestration</span>
+        <span class="pill">Temporal Conflict Resolution</span>
+        <span class="pill">Modular Agent Skill</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>The Operational Bottleneck</h2>
+      <p>Technical operations teams frequently struggle with fragmented institutional knowledge spread across static runbooks, asynchronous threads, tabular schemas, and real-time messaging channels. When documentation lags behind live operational fixes, engineers risk applying deprecated procedures, submitting incomplete tickets, or misrouting escalations.</p>
+      <p><strong>Design Goal:</strong> Build an embedded side-panel copilot that acts as a grounded retrieval and workflow engine—never an unconstrained chatbot—enforcing strict access boundaries and zero-hallucination reliability.</p>
+    </section>
+
+    <section>
+      <h2>System &amp; Retrieval Pipeline</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">01 · Query &amp; Auth</div>
+          <strong>ACL Context &amp; Expansion</strong>
+          <span>Binds user's live RBAC/ACL permissions and expands queries with domain synonyms.</span>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02 · Hygiene</div>
+          <strong>Temporal Pruning</strong>
+          <span>Cross-references overlapping updates by recency and filters deprecated runbook entries.</span>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03 · Guardrail</div>
+          <strong>Abstention Gate</strong>
+          <span>Verifies evidence presence; triggers deterministic fallback if out-of-corpus.</span>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04 · Orchestration</div>
+          <strong>HITL Tool Loop</strong>
+          <span>Executes schema audits, duplicate checks, routing inference, and SOP action plans.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Engineering Pillars</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Grounding &amp; Access Control</h3>
+          <ul>
+            <li><strong>Strict Closed-World RAG:</strong> Operates exclusively over an allowlisted corpus (threads, SOPs, tabular schemas, recorded media) with open-web scraping disabled.</li>
+            <li><strong>Identity-Aware ACL Enforcement:</strong> Queries execute under the user's live authorization context so restricted records never leak across teams.</li>
+            <li><strong>Deterministic Abstention:</strong> Enforces grounded-only synthesis; missing parameters trigger an explicit out-of-corpus refusal rather than parametric guessing.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. Corpus Hygiene &amp; Recency</h3>
+          <ul>
+            <li><strong>Domain Query Expansion:</strong> Enriches incoming prompts with canonical keywords and domain synonyms to boost recall across fragmented channels.</li>
+            <li><strong>Temporal Conflict Resolution:</strong> Bridges the update gap between static documentation and real-time operational fixes by prioritizing the latest authoritative state.</li>
+            <li><strong>Deprecation Pruning:</strong> Automatically discounts struck-through or superseded instructions.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. Agentic Tool Orchestration (HITL)</h3>
+          <ul>
+            <li><strong>Schema &amp; Rubric Validation:</strong> Audits ticket payloads against mandatory-field schemas and outputs structured missing-info checklists.</li>
+            <li><strong>Case Memory &amp; Deduplication:</strong> Queries issue trackers to surface historically similar tickets and validated prior resolutions.</li>
+            <li><strong>SOP-Grounded Action Planning:</strong> Synthesizes verified procedures into step-by-step execution, validation, and stakeholder-routing plans.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4. Composability &amp; Telemetry</h3>
+          <ul>
+            <li><strong>Modular Skill Packaging:</strong> Encapsulated as a portable agent skill inside an in-browser side-panel copilot, ready to migrate into upstream automated triage pipelines.</li>
+            <li><strong>Evaluation Telemetry:</strong> Tracked against groundedness accuracy, rubric compliance (reduction in stale-doc defects), active usage, and latency (TTFR &amp; Total Resolution Time).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Interactive Execution Trace (Sanitized Simulation)</h2>
+      <p>Inspect how KITe processes different operational inputs using synthetic test cases (no proprietary data exposed):</p>
+
+      <div class="sandbox">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showScenario(0, this)">Scenario A: Ticket Triage &amp; SOP Plan</button>
+          <button class="tab-btn" onclick="showScenario(1, this)">Scenario B: Temporal Conflict Override</button>
+          <button class="tab-btn" onclick="showScenario(2, this)">Scenario C: Out-of-Corpus Abstention</button>
+        </div>
+
+        <div class="trace-box" id="trace-output"></div>
+      </div>
+    </section>
+
+    <footer>
+      Bernadette "Badz" Aragon · Portfolio Case Study (All scenarios sanitized for confidentiality)
+    </footer>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        input: "Incoming Issue #4092: 'Webhook sync failing on EMEA partner tenant after config update.' (Missing environment region & payload log)",
+        retrieval: "[ACL Scope: Authorized] → Expanded query ('webhook sync', 'partner tenant', 'config rollback') → Matched 2 SOP runbooks + 1 resolved duplicate (#3814).",
+        guardrail: "<span class='status-ok'>PASS — Grounded Evidence Verified (3 authoritative sources)</span>",
+        output: `1. Rubric Audit: Missing [Environment ID] and [HTTP Error Code] — generated checklist for requester.\n2. Case Memory: Matches historical Issue #3814 (Resolved via token cache flush).\n3. Routing Inference: Component = Integration-Sync | Priority = P2 | POC = @oncall-integrations.\n4. SOP Action Plan: Step-by-step verification & rollback checklist synthesized.`
+      },
+      {
+        input: "Query: 'What is the current rate-limit threshold for batch ingestion jobs?'",
+        retrieval: "[ACL Scope: Authorized] → Retrieved Static Runbook v2.1 (states 500 req/min, dated Q1) AND Verified Ops Thread (states 1,200 req/min hotfix, dated last week).",
+        guardrail: "<span class='status-warn'>TEMPORAL CONFLICT RESOLVED — Superseded static runbook entry pruned</span>",
+        output: `Authoritative Value: 1,200 req/min (per latest verified operational update).\nDeprecated Value Filtered: 500 req/min (Runbook v2.1 marked outdated; flagged for doc sync).`
+      },
+      {
+        input: "Query: 'Provide the undocumented override flag for legacy billing cluster X-99.'",
+        retrieval: "[ACL Scope: Authorized] → Searched allowlisted SOPs, schemas, and threads → 0 grounded matches found for 'cluster X-99'.",
+        guardrail: "<span class='status-stop'>ABSTENTION TRIGGERED — Zero-Hallucination Policy Enforced</span>",
+        output: `Deterministic Fallback: "No verified documentation or authorized operational record exists in the current knowledge corpus for 'cluster X-99'. Parametric extrapolation disabled. Please verify the cluster identifier or escalate to the Infrastructure Governance POC."`
+      }
+    ];
+
+    function showScenario(index, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const s = scenarios[index];
+      document.getElementById('trace-output').innerHTML = `
+        <div class="trace-section">
+          <span class="trace-label">1. User / Payload Input</span>
+          <div>${s.input}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">2. ACL-Scoped Retrieval &amp; Corpus Hygiene</span>
+          <div>${s.retrieval}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">3. Policy &amp; Guardrail Gate</span>
+          <div>${s.guardrail}</div>
+        </div>
+        <div class="trace-section">
+          <span class="trace-label">4. Synthesized Agent Output</span>
+          <pre style="white-space: pre-wrap; font-family: inherit; margin-top: 0.25rem;">${s.output}</pre>
+        </div>
+      `;
+    }
+
+    showScenario(0);
+  </script>
+</body>
+</html>
