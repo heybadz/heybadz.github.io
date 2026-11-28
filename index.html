@@ -1,283 +1,508 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bernadette Aragon — AI Engineer & Technical Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --card-hover: #1c2029;
+      --bg: #090a0f;
+      --bg-glow: rgba(56, 189, 248, 0.08);
+      --nav-bg: rgba(9, 10, 15, 0.78);
+      --surface: #11131a;
+      --surface-elevated: #161922;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --green: #34d399;
-      --border: #262b36;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.32);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.1);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
     }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-glow: rgba(2, 132, 199, 0.06);
+      --nav-bg: rgba(250, 250, 250, 0.82);
+      --surface: #ffffff;
+      --surface-elevated: #f3f4f6;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.08);
+      --accent-border: rgba(2, 132, 199, 0.28);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.09);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, var(--bg-glow), transparent);
       color: var(--text);
       line-height: 1.65;
-      padding: 2.5rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .container { max-width: 880px; margin: 0 auto; }
+
+    /* Sticky Frosted Glass Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Container */
+    .container { max-width: 980px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
 
     /* Hero */
-    header { margin-bottom: 2.75rem; border-bottom: 1px solid var(--border); padding-bottom: 2.25rem; }
-    .tag {
+    .hero { margin-bottom: 3.5rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .pulse {
+      width: 7px;
+      height: 7px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-      font-weight: 600;
-    }
-    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
-    h1 { font-size: 2.2rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
-    .subtitle { font-size: 1.1rem; color: var(--muted); margin-bottom: 1.25rem; max-width: 700px; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .links a {
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      padding: 0.5rem 1rem;
+      padding: 0.62rem 1.15rem;
       border-radius: 8px;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
+      text-decoration: none;
       transition: all 0.15s ease;
-    }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    .links a.primary-btn {
-      background: rgba(96, 165, 250, 0.14);
-      border-color: rgba(96, 165, 250, 0.4);
-      color: var(--accent);
-    }
-    .links a.primary-btn:hover { background: rgba(96, 165, 250, 0.22); }
-
-    /* Architecture Highlights Strip */
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 2.75rem;
-    }
-    .highlight-box {
-      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-    }
-    .highlight-box strong {
-      display: block;
-      font-size: 0.92rem;
+      background: var(--surface);
       color: var(--text);
-      margin-bottom: 0.2rem;
     }
-    .highlight-box span {
-      font-size: 0.83rem;
-      color: var(--muted);
-      display: block;
+    .btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
     }
+    .btn-primary:hover { opacity: 0.92; color: #061018; }
 
-    /* Sections & Cards */
-    section { margin-bottom: 2.75rem; }
-    h2 { font-size: 1.25rem; margin-bottom: 1.1rem; color: var(--text); letter-spacing: -0.01em; }
-    .grid { display: grid; gap: 1.25rem; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .card.featured {
-      border-color: rgba(96, 165, 250, 0.35);
-      background: linear-gradient(180deg, rgba(96, 165, 250, 0.04) 0%, var(--card) 100%);
-    }
-    .card.featured:hover { border-color: var(--accent); background: var(--card-hover); }
-    .card-header {
+    /* Section Headings */
+    .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
     }
-    .card h3 { font-size: 1.12rem; color: var(--text); }
-    .card-type {
-      font-size: 0.74rem;
-      color: var(--accent);
+    .section-title {
+      font-size: 1.15rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: -0.01em;
     }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    .pills { margin-bottom: 1rem; }
-    .pill {
-      display: inline-block;
+    .section-meta {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-      padding: 0.18rem 0.6rem;
-      border-radius: 6px;
-      margin-right: 0.4rem;
-      margin-bottom: 0.35rem;
+      color: var(--text-muted);
     }
-    .cta-link {
+
+    /* Bento Grid */
+    section { margin-bottom: 3.75rem; }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 740px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .nav-links a.hide-mobile { display: none; }
+    }
+    .bento-full { grid-column: 1 / -1; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+
+    .card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.65rem;
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Mini Architecture Strip inside Cards */
+    .arch-strip {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .arch-strip span { color: var(--accent); font-weight: 600; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .card-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
     }
-    .cta-link:hover { text-decoration: underline; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Pillars Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    @media (max-width: 740px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .pillar strong { display: block; font-size: 0.96rem; margin-bottom: 0.3rem; }
+    .pillar span { font-size: 0.86rem; color: var(--text-secondary); display: block; }
 
     /* Experience */
-    .exp-role { font-weight: 600; color: var(--text); font-size: 1rem; }
-    .exp-meta { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.65rem; display: block; }
-    .exp-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
-    .exp-list li { margin-bottom: 0.5rem; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .exp-title { font-size: 1.05rem; font-weight: 600; }
+    .exp-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .exp-list { padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.94rem; }
+    .exp-list li { margin-bottom: 0.55rem; }
+    .exp-list strong { color: var(--text); font-weight: 600; }
 
     footer {
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
       border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="tag"><span class="dot"></span> Open to AI Engineer &amp; AI Solutions Roles</span>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">heybadz<span>.github.io</span></a>
+      <div class="nav-links">
+        <a href="#systems" class="hide-mobile">Systems</a>
+        <a href="#experience" class="hide-mobile">Experience</a>
+        <a href="#stack" class="hide-mobile">Stack</a>
+        <a href="https://github.com/heybadz" target="_blank">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀ Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="status-pill"><span class="pulse"></span> Open to AI Engineer &amp; AI Solutions Roles</div>
       <h1>Bernadette Aragon</h1>
-      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — designing closed-world RAG systems, hierarchical multi-agent audit pipelines, and deterministic LLM workflows.</p>
-      <div class="links">
-        <a href="kite.html" class="primary-btn">KITe Case Study →</a>
-        <a href="calibre8.html" class="primary-btn">Calibre8 Case Study →</a>
-        <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank">Guardrails Lab Repo →</a>
-        <a href="https://github.com/heybadz" target="_blank">GitHub (@heybadz)</a>
+      <p class="hero-sub">AI Engineer &amp; Technical Solutions Builder — architecting closed-world RAG systems, hierarchical multi-agent audit pipelines, and deterministic LLM guardrails.</p>
+      <div class="hero-actions">
+        <a href="kite.html" class="btn btn-primary">Explore KITe Simulator →</a>
+        <a href="calibre8.html" class="btn">Calibre8 Audit Pipeline →</a>
+        <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="btn">Guardrails Lab (Code)</a>
       </div>
     </header>
 
-    <div class="highlights">
-      <div class="highlight-box">
-        <strong>Grounded Retrieval</strong>
-        <span>ACL-scoped closed-world RAG with temporal conflict resolution &amp; zero-hallucination abstention.</span>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-num">01 // GROUNDING</span>
+        <strong>Closed-World RAG</strong>
+        <span>ACL-scoped retrieval, temporal conflict pruning, and deterministic zero-hallucination abstention.</span>
       </div>
-      <div class="highlight-box">
-        <strong>Multi-Agent Topology</strong>
-        <span>Supervisor–Worker Map–Reduce routing across isolated lifecycle workers with in-process fallbacks.</span>
+      <div class="pillar">
+        <span class="pillar-num">02 // TOPOLOGY</span>
+        <strong>Multi-Agent Routing</strong>
+        <span>Supervisor–Worker Map–Reduce pipelines with isolated worker contexts and in-process fallbacks.</span>
       </div>
-      <div class="highlight-box">
-        <strong>Production Guardrails</strong>
-        <span>Read-only boundaries, serialized tool execution, schema validation, and telemetry-driven evals.</span>
+      <div class="pillar">
+        <span class="pillar-num">03 // RELIABILITY</span>
+        <strong>Deterministic Guardrails</strong>
+        <span>Pydantic schema contracts, read-only &amp; link sandboxing, serialized tools, and latency/quality evals.</span>
       </div>
     </div>
 
-    <section id="projects">
-      <h2>Featured AI Agents &amp; System Architecture</h2>
-      <div class="grid">
+    <section id="systems">
+      <div class="section-header">
+        <h2 class="section-title">Featured AI Agent Systems</h2>
+        <span class="section-meta">2 Case Studies · 1 Runnable Repo</span>
+      </div>
 
-        <div class="card featured">
-          <div class="card-header">
+      <div class="bento-grid">
+        <!-- KITe Card -->
+        <article class="card">
+          <div>
+            <span class="card-kicker">Case Study 01 · Closed-World RAG</span>
             <h3>KITe — Knowledge Integration &amp; Technical Engine</h3>
-            <span class="card-type">Closed-World RAG &amp; HITL Agent</span>
+            <p>High-precision retrieval and workflow engine operating exclusively over allowlisted enterprise sources with live RBAC/ACL permissions, temporal pruning of stale runbooks, and HITL ticket triage.</p>
+            <div class="arch-strip">
+              Query <span>→</span> ACL Scope <span>→</span> Temporal Hygiene <span>→</span> Abstention Gate <span>→</span> HITL SOP Plan
+            </div>
+            <div class="tags">
+              <span class="tag">Closed-World RAG</span>
+              <span class="tag">ACL Retrieval</span>
+              <span class="tag">Temporal Pruning</span>
+              <span class="tag">Abstention</span>
+              <span class="tag">HITL Tools</span>
+            </div>
           </div>
-          <p>High-precision retrieval and workflow engine operating exclusively over allowlisted enterprise sources. Enforces live RBAC/ACL permissions, prunes deprecated runbook entries via temporal conflict resolution, triggers deterministic abstention when out-of-corpus, and runs HITL ticket triage &amp; SOP action planning.</p>
-          <div class="pills">
-            <span class="pill">Closed-World RAG</span>
-            <span class="pill">ACL-Scoped Retrieval</span>
-            <span class="pill">Deterministic Abstention</span>
-            <span class="pill">Temporal Conflict Resolution</span>
-            <span class="pill">HITL Tool Orchestration</span>
-            <span class="pill">Modular Agent Skill</span>
-          </div>
-          <a href="kite.html" class="cta-link">Inspect KITe Architecture &amp; Interactive Simulator →</a>
-        </div>
+          <a href="kite.html" class="card-link">Launch Interactive Trace Simulator →</a>
+        </article>
 
-        <div class="card featured">
-          <div class="card-header">
-            <h3>Calibre8 — Hierarchical Supervisor–Worker Audit Engine</h3>
-            <span class="card-type">Multi-Agent Map–Reduce Pipeline</span>
+        <!-- Calibre8 Card -->
+        <article class="card">
+          <div>
+            <span class="card-kicker">Case Study 02 · Multi-Agent Orchestrator</span>
+            <h3>Calibre8 — Supervisor–Worker Audit Engine</h3>
+            <p>Deterministic, read-only auditing pipeline using phase-gated routing across 7 lifecycle workers, strict 13-doc context isolation per worker, serialized tool execution, and AutoFail scoring.</p>
+            <div class="arch-strip">
+              Schema <span>→</span> Phase Gate <span>→</span> 7 Isolated Workers <span>→</span> Fallback <span>→</span> Composite Score
+            </div>
+            <div class="tags">
+              <span class="tag">Supervisor–Worker</span>
+              <span class="tag">Map–Reduce</span>
+              <span class="tag">Context Isolation</span>
+              <span class="tag">Sandboxed</span>
+              <span class="tag">AutoFail</span>
+            </div>
           </div>
-          <p>Deterministic, read-only auditing pipeline using phase-gated routing across 7 specialized lifecycle workers (Scoping through Issue Handling). Features 13-doc strict context isolation per worker, allowlisted link sandboxing, serialized tool calls, in-process fallback recovery, and composite/AutoFail scoring.</p>
-          <div class="pills">
-            <span class="pill">Supervisor–Worker / Map–Reduce</span>
-            <span class="pill">Phase-Gated Routing</span>
-            <span class="pill">13-Doc Context Isolation</span>
-            <span class="pill">Read-Only &amp; Sandboxed</span>
-            <span class="pill">Graceful Degradation</span>
-            <span class="pill">AutoFail Scoring</span>
-          </div>
-          <a href="calibre8.html" class="cta-link">Inspect Calibre8 Pipeline &amp; Interactive Trace →</a>
-        </div>
+          <a href="calibre8.html" class="card-link">Launch Multi-Agent Audit Trace →</a>
+        </article>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>Agent Guardrails Lab (Python / Pydantic / LangGraph)</h3>
-            <span class="card-type">Runnable Code Repository</span>
+        <!-- Guardrails Lab Full-Width Card -->
+        <article class="card bento-full">
+          <div>
+            <span class="card-kicker">Open-Source Reference Implementation · Python · Pydantic · LangGraph</span>
+            <h3>Agent Guardrails Lab (`heybadz/agent-guardrails-lab`)</h3>
+            <p>Runnable Python reference build translating production guardrail patterns into testable code: strict Pydantic input/output contracts, ACL-scoped filtering, deprecation pruning by recency, conditional LangGraph routing, and automated guardrail assertions (<code>ANSWERED</code>, <code>ACCESS_DENIED</code>, <code>ABSTAINED</code>).</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">LangGraph StateGraph</span>
+              <span class="tag">Pydantic v2</span>
+              <span class="tag">Automated Assertions</span>
+              <span class="tag">Zero-API-Key Fixtures</span>
+            </div>
           </div>
-          <p>Runnable reference implementation demonstrating strict Pydantic input/output contracts, ACL filtering, deprecation pruning by recency, conditional LangGraph routing, and deterministic abstention using synthetic fixtures.</p>
-          <div class="pills">
-            <span class="pill">Python</span>
-            <span class="pill">Pydantic</span>
-            <span class="pill">LangGraph</span>
-            <span class="pill">Guardrail Assertions</span>
-          </div>
-          <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="cta-link">Open agent-guardrails-lab on GitHub →</a>
-        </div>
-
+          <a href="https://github.com/heybadz/agent-guardrails-lab" target="_blank" class="card-link">Inspect Code &amp; Assertions on GitHub →</a>
+        </article>
       </div>
     </section>
 
     <section id="experience">
-      <h2>Experience Snapshot</h2>
+      <div class="section-header">
+        <h2 class="section-title">Experience Snapshot</h2>
+        <span class="section-meta">Enterprise Technical Operations</span>
+      </div>
       <div class="card">
-        <div class="exp-role">Tech Solutions Senior Associate — AI Agent &amp; Workflow Engineering</div>
-        <span class="exp-meta">Enterprise Technical Operations &amp; Internal LLM Systems</span>
+        <div class="exp-header">
+          <div class="exp-title">Tech Solutions Senior Associate — AI Agent &amp; Workflow Engineering</div>
+          <span class="exp-badge">Production LLM Systems</span>
+        </div>
         <ul class="exp-list">
           <li>Architected <strong>KITe</strong> for ACL-aware closed-world retrieval, temporal conflict pruning, deterministic abstention, and HITL operational triage.</li>
           <li>Engineered <strong>Calibre8</strong> as a Supervisor–Worker audit orchestrator across 7 lifecycle stages with strict context isolation, read-only sandboxing, in-process failure fallback, and deterministic scoring.</li>
-          <li>Measured production reliability across groundedness accuracy, rubric compliance, fallback stability, and end-to-end handling latency (TTFR &amp; Total Resolution Time).</li>
+          <li>Instrumented reliability telemetry across groundedness accuracy, rubric compliance, fallback stability, and end-to-end latency (TTFR &amp; Total Resolution Time).</li>
         </ul>
       </div>
     </section>
 
-    <section>
-      <h2>Core Technical Stack</h2>
+    <section id="stack">
+      <div class="section-header">
+        <h2 class="section-title">Core Technical Stack</h2>
+        <span class="section-meta">Architecture &amp; Tooling</span>
+      </div>
       <div class="card">
-        <span class="pill">Multi-Agent Orchestration</span>
-        <span class="pill">Closed-World RAG</span>
-        <span class="pill">Guardrails &amp; Fault Tolerance</span>
-        <span class="pill">Prompt &amp; Schema Engineering</span>
-        <span class="pill">Python</span>
-        <span class="pill">LangGraph</span>
-        <span class="pill">Pydantic</span>
-        <span class="pill">SQL</span>
-        <span class="pill">Evals &amp; Telemetry</span>
-        <span class="pill">HTML / CSS / JS</span>
+        <div class="tags" style="margin-bottom: 0;">
+          <span class="tag">Multi-Agent Orchestration</span>
+          <span class="tag">Closed-World RAG</span>
+          <span class="tag">Guardrails &amp; Fault Tolerance</span>
+          <span class="tag">Schema &amp; Prompt Engineering</span>
+          <span class="tag">Python</span>
+          <span class="tag">LangGraph</span>
+          <span class="tag">Pydantic</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Evals &amp; Telemetry</span>
+          <span class="tag">HTML / CSS / JS</span>
+        </div>
       </div>
     </section>
 
     <footer>
-      Bernadette Aragon · Built with clean HTML/CSS &amp; hosted on GitHub Pages
+      <span>Bernadette Aragon · AI Engineer Portfolio</span>
+      <span>
+        <a href="https://github.com/heybadz" target="_blank">GitHub (@heybadz)</a> ·
+        <a href="kite.html">KITe</a> ·
+        <a href="calibre8.html">Calibre8</a>
+      </span>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+  </script>
 </body>
 </html>
