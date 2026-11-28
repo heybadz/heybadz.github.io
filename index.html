@@ -23,10 +23,10 @@
       line-height: 1.65;
       padding: 2.5rem 1.25rem;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    
-    /* Header / Hero */
-    header { margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 2.25rem; }
+    .container { max-width: 880px; margin: 0 auto; }
+
+    /* Hero */
+    header { margin-bottom: 2.75rem; border-bottom: 1px solid var(--border); padding-bottom: 2.25rem; }
     .tag {
       display: inline-flex;
       align-items: center;
@@ -40,14 +40,9 @@
       margin-bottom: 0.9rem;
       font-weight: 600;
     }
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-    }
+    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
     h1 { font-size: 2.2rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
-    .subtitle { font-size: 1.12rem; color: var(--muted); margin-bottom: 1.25rem; max-width: 680px; }
+    .subtitle { font-size: 1.1rem; color: var(--muted); margin-bottom: 1.25rem; max-width: 700px; }
     .links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .links a {
       color: var(--text);
@@ -66,15 +61,38 @@
       border-color: rgba(96, 165, 250, 0.4);
       color: var(--accent);
     }
-    .links a.primary-btn:hover {
-      background: rgba(96, 165, 250, 0.22);
+    .links a.primary-btn:hover { background: rgba(96, 165, 250, 0.22); }
+
+    /* Architecture Highlights Strip */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.75rem;
+    }
+    .highlight-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .highlight-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .highlight-box span {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: block;
     }
 
     /* Sections & Cards */
     section { margin-bottom: 2.75rem; }
     h2 { font-size: 1.25rem; margin-bottom: 1.1rem; color: var(--text); letter-spacing: -0.01em; }
     .grid { display: grid; gap: 1.25rem; }
-    
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -86,28 +104,24 @@
       border-color: rgba(96, 165, 250, 0.35);
       background: linear-gradient(180deg, rgba(96, 165, 250, 0.04) 0%, var(--card) 100%);
     }
-    .card.featured:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-    }
+    .card.featured:hover { border-color: var(--accent); background: var(--card-hover); }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
     .card h3 { font-size: 1.12rem; color: var(--text); }
     .card-type {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    
     .pills { margin-bottom: 1rem; }
     .pill {
       display: inline-block;
@@ -120,7 +134,6 @@
       margin-right: 0.4rem;
       margin-bottom: 0.35rem;
     }
-
     .cta-link {
       display: inline-flex;
       align-items: center;
@@ -132,11 +145,11 @@
     }
     .cta-link:hover { text-decoration: underline; }
 
-    /* Experience Snapshot */
+    /* Experience */
     .exp-role { font-weight: 600; color: var(--text); font-size: 1rem; }
-    .exp-meta { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.6rem; display: block; }
+    .exp-meta { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.65rem; display: block; }
     .exp-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.93rem; }
-    .exp-list li { margin-bottom: 0.45rem; }
+    .exp-list li { margin-bottom: 0.5rem; }
 
     footer {
       color: var(--muted);
@@ -153,27 +166,41 @@
     <header>
       <span class="tag"><span class="dot"></span> Open to AI Engineer &amp; AI Solutions Roles</span>
       <h1>Bernadette Aragon</h1>
-      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — architecting closed-world RAG agents, deterministic LLM workflows, and production operational tooling.</p>
+      <p class="subtitle">AI Engineer &amp; Technical Solutions Builder — designing closed-world RAG systems, hierarchical multi-agent audit pipelines, and deterministic LLM workflows.</p>
       <div class="links">
-        <a href="kite.html" class="primary-btn">Explore KITe Case Study →</a>
+        <a href="kite.html" class="primary-btn">KITe Case Study →</a>
+        <a href="calibre8.html" class="primary-btn">Calibre8 Case Study →</a>
         <a href="https://github.com/heybadz" target="_blank">GitHub (@heybadz)</a>
-        <a href="#projects">Featured Work</a>
+        <a href="#projects">Case Studies</a>
         <a href="#experience">Experience</a>
-        <a href="mailto:your.email@example.com">Contact</a>
       </div>
     </header>
 
+    <div class="highlights">
+      <div class="highlight-box">
+        <strong>Grounded Retrieval</strong>
+        <span>ACL-scoped closed-world RAG with temporal conflict resolution &amp; zero-hallucination abstention.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Multi-Agent Topology</strong>
+        <span>Supervisor–Worker Map–Reduce routing across isolated lifecycle workers with in-process fallbacks.</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Production Guardrails</strong>
+        <span>Read-only boundaries, serialized tool execution, schema validation, and telemetry-driven evals.</span>
+      </div>
+    </div>
+
     <section id="projects">
-      <h2>Featured AI Agents &amp; Engineering Builds</h2>
+      <h2>Featured AI Agents &amp; System Architecture</h2>
       <div class="grid">
-        
-        <!-- Featured Case Study: KITe -->
+
         <div class="card featured">
           <div class="card-header">
             <h3>KITe — Knowledge Integration &amp; Technical Engine</h3>
-            <span class="card-type">Enterprise Agent Case Study</span>
+            <span class="card-type">Closed-World RAG &amp; HITL Agent</span>
           </div>
-          <p>Domain-specific, closed-world RAG and tool-using AI agent engineered as a high-precision retrieval and workflow engine. Features live RBAC/ACL-scoped retrieval, temporal conflict resolution to prune stale runbooks, deterministic zero-hallucination abstention, and HITL ticket triage orchestration.</p>
+          <p>High-precision retrieval and workflow engine operating exclusively over allowlisted enterprise sources. Enforces live RBAC/ACL permissions, prunes deprecated runbook entries via temporal conflict resolution, triggers deterministic abstention when out-of-corpus, and runs HITL ticket triage &amp; SOP action planning.</p>
           <div class="pills">
             <span class="pill">Closed-World RAG</span>
             <span class="pill">ACL-Scoped Retrieval</span>
@@ -182,38 +209,39 @@
             <span class="pill">HITL Tool Orchestration</span>
             <span class="pill">Modular Agent Skill</span>
           </div>
-          <a href="kite.html" class="cta-link">Inspect Architecture &amp; Interactive Trace Simulator →</a>
+          <a href="kite.html" class="cta-link">Inspect KITe Architecture &amp; Interactive Simulator →</a>
         </div>
 
-        <!-- Public Twin / Code Repo Slot 1 -->
+        <div class="card featured">
+          <div class="card-header">
+            <h3>Calibre8 — Hierarchical Supervisor–Worker Audit Engine</h3>
+            <span class="card-type">Multi-Agent Map–Reduce Pipeline</span>
+          </div>
+          <p>Deterministic, read-only auditing pipeline using phase-gated routing across 7 specialized lifecycle workers (Scoping through Issue Handling). Features 13-doc strict context isolation per worker, allowlisted link sandboxing, serialized tool calls, in-process fallback recovery, and composite/AutoFail scoring.</p>
+          <div class="pills">
+            <span class="pill">Supervisor–Worker / Map–Reduce</span>
+            <span class="pill">Phase-Gated Routing</span>
+            <span class="pill">13-Doc Context Isolation</span>
+            <span class="pill">Read-Only &amp; Sandboxed</span>
+            <span class="pill">Graceful Degradation</span>
+            <span class="pill">AutoFail Scoring</span>
+          </div>
+          <a href="calibre8.html" class="cta-link">Inspect Calibre8 Pipeline &amp; Interactive Trace →</a>
+        </div>
+
         <div class="card">
           <div class="card-header">
-            <h3>Grounded RAG &amp; Structured Triage Pipeline (Public Twin)</h3>
-            <span class="card-type">Open-Source Reference Build</span>
+            <h3>Open-Source AI Engineering Reference (Python / Pydantic / LangGraph)</h3>
+            <span class="card-type">Public Code Repository</span>
           </div>
-          <p>Code-level implementation demonstrating deterministic schema enforcement, citation verification, and abstention fallbacks over technical documentation using Python, Pydantic, and stateful graph routing.</p>
+          <p>Runnable reference builds demonstrating deterministic schema enforcement, grounded RAG abstention gates, and stateful multi-agent routing over public/synthetic fixtures.</p>
           <div class="pills">
             <span class="pill">Python</span>
-            <span class="pill">LangGraph</span>
             <span class="pill">Pydantic</span>
-            <span class="pill">RAG Evaluation</span>
+            <span class="pill">LangGraph</span>
+            <span class="pill">Evaluation Harnesses</span>
           </div>
-          <a href="https://github.com/heybadz" target="_blank" class="cta-link">View Repository on GitHub →</a>
-        </div>
-
-        <!-- Public Build Slot 2 -->
-        <div class="card">
-          <div class="card-header">
-            <h3>Interactive Web &amp; Workflow Utilities</h3>
-            <span class="card-type">Frontend &amp; UX Engineering</span>
-          </div>
-          <p>Lightweight, browser-based tools focused on clean interface design, responsive layouts, and friction-free operational workflows.</p>
-          <div class="pills">
-            <span class="pill">HTML / CSS</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">UX Prototyping</span>
-          </div>
-          <a href="https://github.com/heybadz" target="_blank" class="cta-link">Explore Repositories →</a>
+          <a href="https://github.com/heybadz" target="_blank" class="cta-link">View Repositories on GitHub (@heybadz) →</a>
         </div>
 
       </div>
@@ -225,9 +253,9 @@
         <div class="exp-role">Tech Solutions Senior Associate — AI Agent &amp; Workflow Engineering</div>
         <span class="exp-meta">Enterprise Technical Operations &amp; Internal LLM Systems</span>
         <ul class="exp-list">
-          <li>Architected and deployed domain-specific AI agents (including <strong>KITe</strong>) inside an internal LLM extension platform to automate technical triage, runbook retrieval, and quality-rubric validation.</li>
-          <li>Engineered closed-world grounding policies, ACL-scoped context boundaries, and temporal conflict resolution to eliminate hallucinations and stale-documentation defects.</li>
-          <li>Instrumented evaluation telemetry tracking groundedness accuracy, rubric compliance, active adoption, and reductions in Time to First Response (TTFR).</li>
+          <li>Architected <strong>KITe</strong> for ACL-aware closed-world retrieval, temporal conflict pruning, deterministic abstention, and HITL operational triage.</li>
+          <li>Engineered <strong>Calibre8</strong> as a Supervisor–Worker audit orchestrator across 7 lifecycle stages with strict context isolation, read-only sandboxing, in-process failure fallback, and deterministic scoring.</li>
+          <li>Measured production reliability across groundedness accuracy, rubric compliance, fallback stability, and end-to-end handling latency (TTFR &amp; Total Resolution Time).</li>
         </ul>
       </div>
     </section>
@@ -235,20 +263,21 @@
     <section>
       <h2>Core Technical Stack</h2>
       <div class="card">
-        <span class="pill">LLM Agent Architecture</span>
+        <span class="pill">Multi-Agent Orchestration</span>
         <span class="pill">Closed-World RAG</span>
-        <span class="pill">Prompt &amp; Guardrail Engineering</span>
+        <span class="pill">Guardrails &amp; Fault Tolerance</span>
+        <span class="pill">Prompt &amp; Schema Engineering</span>
         <span class="pill">Python</span>
         <span class="pill">LangGraph</span>
         <span class="pill">Pydantic</span>
         <span class="pill">SQL</span>
-        <span class="pill">Evaluation &amp; Telemetry</span>
+        <span class="pill">Evals &amp; Telemetry</span>
         <span class="pill">HTML / CSS / JS</span>
       </div>
     </section>
 
     <footer>
-      Bernadette "Badz" Aragon · Built with clean HTML/CSS &amp; hosted on GitHub Pages
+      Bernadette Aragon · Built with clean HTML/CSS &amp; hosted on GitHub Pages
     </footer>
   </div>
 </body>
